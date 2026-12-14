@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
@@ -8,14 +8,20 @@ import Header from './Header.jsx'
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        return
-      }
+    if (!hash) {
+      window.scrollTo({ top: 0 })
+      return
     }
-    window.scrollTo({ top: 0 })
+    // Pages load lazily, so the target may appear a moment later: retry briefly.
+    let tries = 0
+    const id = setInterval(() => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (el || ++tries > 20) {
+        clearInterval(id)
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }, 100)
+    return () => clearInterval(id)
   }, [pathname, hash])
   return null
 }
@@ -26,7 +32,9 @@ export default function Layout() {
       <ScrollManager />
       <Header />
       <main>
-        <Outlet />
+        <Suspense fallback={<div className="min-h-svh bg-forest" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </>

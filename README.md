@@ -225,7 +225,7 @@ npm run check:i18n   # check that the French copy matches the English structure
 
 The site is bilingual. English is served at `/` and French at `/fr` (for example `/fr/tea-table`). The EN/FR button in the header switches between them on the same page.
 
-All page text lives in `src/i18n/content/en.js` and `src/i18n/content/fr.js`. To change wording, edit both files and run `npm run check:i18n`.
+Home page and shared text lives in `src/i18n/content/en.js` and `fr.js`; About and pillar pages live in `src/i18n/pages/` (each file holds `en` and `fr`). Social links are in `src/data/socials.js`. After changing wording, run `npm run check:i18n`.
 
 ### Project layout
 
@@ -238,9 +238,10 @@ src/
 │   └── ui/               # small shared pieces (Button, SectionTitle, ...)
 ├── data/pillars.js       # the four pillars and their routes
 ├── i18n/                 # language provider and EN/FR content
-└── pages/                # Home, ComingSoon placeholders, NotFound
+├── i18n/pages/           # EN/FR copy for About and the four pillar pages
+└── pages/                # Home, About, pillar pages, Contact, NotFound
 ```
 
 ### Deployment note
 
-This is a single-page app, so the host must serve `index.html` for every route (for example `/fr/habloclass`). Netlify, Vercel and Cloudflare Pages need a one-line SPA fallback rule; GitHub Pages needs a `404.html` copy of `index.html`.
+The site is set up for Vercel: `vercel.json` serves `index.html` for every route (for example `/fr/habloclass`) and redirects the old `.html` addresses to the new pages.

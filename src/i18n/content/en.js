@@ -241,6 +241,7 @@ const en = {
       impact: 'Our Impact',
       stories: 'Stories',
     },
+    pillars: 'Our Pillars',
     involved: 'Get Involved',
     involvedLinks: {
       partner: 'Partner With Us',
@@ -256,11 +257,17 @@ const en = {
     motto: 'Lighting ideas. Creating impact.',
   },
 
-  comingSoon: {
-    label: 'Coming soon',
-    text: 'This page is being moved to the new Lampstand website. In the meantime, you can reach us through the contact form.',
-    back: 'Back to home',
-    contact: 'Contact us',
+  contactPage: {
+    label: 'Get in touch',
+    title: "Let's build something together",
+    text: 'Have a question, a proposal, or want to partner with Lampstand? Send us a message, or reach us directly on WhatsApp.',
+    whatsappLabel: 'WhatsApp',
+    whatsappCta: 'Chat with us on WhatsApp',
+    hoursLabel: 'HABLOCLASS opening hours',
+    hours: ['Monday to Friday: 5 PM – 8 PM', 'Saturday and Sunday: 11 AM – 5 PM'],
+    eventLabel: 'Santa Camp',
+    eventText: 'December 19–21 · 3 days of fun for kids with Somewhere in Africa.',
+    eventLink: 'Learn more',
   },
 
   notFound: {

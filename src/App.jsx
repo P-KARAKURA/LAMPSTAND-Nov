@@ -1,20 +1,30 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
 import Layout from './components/layout/Layout.jsx'
-import { pillars } from './data/pillars.js'
-import ComingSoon from './pages/ComingSoon.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 
+// Inner pages load on demand so the home page stays fast.
+const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
+const ArtsPage = lazy(() => import('./pages/ArtsPage.jsx'))
+const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
+const HabloclassPage = lazy(() => import('./pages/HabloclassPage.jsx'))
+const SomewherePage = lazy(() => import('./pages/SomewherePage.jsx'))
+const TeaTablePage = lazy(() => import('./pages/TeaTablePage.jsx'))
+
 // Every page exists twice: English at "/…" and French at "/fr/…".
-function pageRoutes(prefix) {
+// Paths must match src/data/pillars.js and vercel.json.
+function pageRoutes() {
   return (
     <>
       <Route index element={<Home />} />
-      <Route path="about" element={<ComingSoon />} />
-      {pillars.map(({ key, path }) => (
-        <Route key={key} path={path.slice(1)} element={<ComingSoon pillarKey={key} />} />
-      ))}
-      <Route path="*" element={<NotFound />} key={`${prefix}-404`} />
+      <Route path="about" element={<AboutPage />} />
+      <Route path="habloclass" element={<HabloclassPage />} />
+      <Route path="somewhere-in-africa" element={<SomewherePage />} />
+      <Route path="creative-arts" element={<ArtsPage />} />
+      <Route path="tea-table" element={<TeaTablePage />} />
+      <Route path="contact" element={<ContactPage />} />
+      <Route path="*" element={<NotFound />} />
     </>
   )
 }
@@ -23,8 +33,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/fr">{pageRoutes('fr')}</Route>
-        <Route path="/">{pageRoutes('en')}</Route>
+        <Route path="/fr">{pageRoutes()}</Route>
+        <Route path="/">{pageRoutes()}</Route>
       </Route>
     </Routes>
   )

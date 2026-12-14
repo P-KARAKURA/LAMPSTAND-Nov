@@ -1,7 +1,9 @@
-// Fails if fr.js and en.js don't have the same keys and list lengths.
+// Fails if the French copy (content/fr.js and pages/*.js) and the English copy don't have the same keys and list lengths.
 // Run with: npm run check:i18n
 import en from '../src/i18n/content/en.js'
 import fr from '../src/i18n/content/fr.js'
+import about from '../src/i18n/pages/about.js'
+import pillars from '../src/i18n/pages/pillars.js'
 
 const problems = []
 
@@ -21,6 +23,8 @@ function compare(a, b, path) {
 }
 
 compare(en, fr, 'content')
+compare(about.en, about.fr, 'about')
+compare(pillars.en, pillars.fr, 'pillars')
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)

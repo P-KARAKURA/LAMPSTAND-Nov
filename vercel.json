@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/about", "permanent": true },
+    { "source": "/habloclass.html", "destination": "/habloclass", "permanent": true },
+    { "source": "/somewhere.html", "destination": "/somewhere-in-africa", "permanent": true },
+    { "source": "/creative-arts.html", "destination": "/creative-arts", "permanent": true },
+    { "source": "/tea-table.html", "destination": "/tea-table", "permanent": true },
+    { "source": "/get-in-touch.html", "destination": "/contact", "permanent": true },
+    { "source": "/Arts%20Galery/index.html", "destination": "/creative-arts#gallery", "permanent": true },
+    { "source": "/Arts%20Galery/index2.html", "destination": "/somewhere-in-africa#gallery", "permanent": true },
+    { "source": "/Arts%20Galery/hablo-class.html", "destination": "/habloclass", "permanent": true },
+    { "source": "/Arts%20Galery/get-in-touch.html", "destination": "/contact", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

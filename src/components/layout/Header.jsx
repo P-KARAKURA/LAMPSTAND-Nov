@@ -17,12 +17,12 @@ export default function Header() {
   }, [])
 
   const links = [
-    { id: 'hero', label: t.nav.home },
-    { id: 'about', label: t.nav.about },
-    { id: 'programs', label: t.nav.programs },
-    { id: 'impact', label: t.nav.impact },
-    { id: 'stories', label: t.nav.stories },
-    { id: 'contact', label: t.nav.contact },
+    { path: '/', label: t.nav.home },
+    { path: '/about', label: t.nav.about },
+    { path: '/#programs', label: t.nav.programs },
+    { path: '/#impact', label: t.nav.impact },
+    { path: '/#stories', label: t.nav.stories },
+    { path: '/contact', label: t.nav.contact },
   ]
 
   const close = () => setOpen(false)
@@ -45,9 +45,9 @@ export default function Header() {
         <nav className="hidden lg:block" aria-label="Main">
           <ul className="flex items-center gap-8">
             {links.map((link) => (
-              <li key={link.id}>
+              <li key={link.path}>
                 <Link
-                  to={to(`/#${link.id}`)}
+                  to={to(link.path)}
                   className="font-medium text-white/90 transition hover:text-gold"
                 >
                   {link.label}
@@ -69,7 +69,7 @@ export default function Header() {
             {otherLang}
           </Link>
           <Link
-            to={to('/#contact')}
+            to={to('/contact')}
             className="hidden rounded-full bg-gold px-6 py-2.5 font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-[#e2c050] sm:inline-flex"
           >
             {t.nav.join}
@@ -99,9 +99,9 @@ export default function Header() {
           >
             <ul className="flex flex-col px-5 py-4">
               {links.map((link) => (
-                <li key={link.id}>
+                <li key={link.path}>
                   <Link
-                    to={to(`/#${link.id}`)}
+                    to={to(link.path)}
                     onClick={close}
                     className="block py-3 text-lg font-medium text-white/90 hover:text-gold"
                   >
@@ -111,7 +111,7 @@ export default function Header() {
               ))}
               <li className="pt-3 sm:hidden">
                 <Link
-                  to={to('/#contact')}
+                  to={to('/contact')}
                   onClick={close}
                   className="inline-flex rounded-full bg-gold px-6 py-2.5 font-semibold text-ink"
                 >

@@ -239,6 +239,7 @@ const fr = {
       impact: 'Notre impact',
       stories: 'Récits',
     },
+    pillars: 'Nos piliers',
     involved: 'S’impliquer',
     involvedLinks: {
       partner: 'Devenir partenaire',
@@ -254,11 +255,17 @@ const fr = {
     motto: 'Éclairer les idées. Créer de l’impact.',
   },
 
-  comingSoon: {
-    label: 'Bientôt disponible',
-    text: 'Cette page est en cours de transfert vers le nouveau site Lampstand. En attendant, vous pouvez nous écrire via le formulaire de contact.',
-    back: 'Retour à l’accueil',
-    contact: 'Nous contacter',
+  contactPage: {
+    label: 'Nous contacter',
+    title: 'Construisons quelque chose ensemble',
+    text: 'Une question, une proposition ou l’envie de devenir partenaire de Lampstand ? Écrivez-nous, ou contactez-nous directement sur WhatsApp.',
+    whatsappLabel: 'WhatsApp',
+    whatsappCta: 'Nous écrire sur WhatsApp',
+    hoursLabel: 'Horaires de HABLOCLASS',
+    hours: ['Du lundi au vendredi : 17 h – 20 h', 'Samedi et dimanche : 11 h – 17 h'],
+    eventLabel: 'Santa Camp',
+    eventText: 'Du 19 au 21 décembre · 3 jours d’animations pour les enfants avec Somewhere in Africa.',
+    eventLink: 'En savoir plus',
   },
 
   notFound: {
