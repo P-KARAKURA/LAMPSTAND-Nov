@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import Footer from './Footer.jsx'
 import Header from './Header.jsx'
+import PromoCard from './PromoCard.jsx'
 
 // Scrolls to "#section" after route changes (e.g. footer link from another page),
 // and to the top on plain page changes.
@@ -37,6 +38,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <PromoCard />
     </>
   )
 }
