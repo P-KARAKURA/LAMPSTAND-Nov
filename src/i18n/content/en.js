@@ -34,11 +34,6 @@ const en = {
     primaryCta: 'Explore our work',
     secondaryCta: 'Partner with us',
     slideLabel: 'Show slide',
-    slideAlts: [
-      'Children from the community holding their books',
-      'A HABLOCLASS learning circle',
-      'Children smiling during a Lampstand activity',
-    ],
   },
 
   about: {

@@ -34,11 +34,6 @@ const fr = {
     primaryCta: 'Découvrir nos actions',
     secondaryCta: 'Devenir partenaire',
     slideLabel: 'Afficher la diapositive',
-    slideAlts: [
-      'Des enfants de la communauté tenant leurs livres',
-      'Un cercle d’apprentissage HABLOCLASS',
-      'Des enfants souriants pendant une activité Lampstand',
-    ],
   },
 
   about: {

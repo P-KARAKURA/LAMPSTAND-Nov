@@ -1,27 +1,31 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
 import { pillars } from '../../data/pillars.js'
 import { useLanguage } from '../../i18n/context.js'
 import { HeroPromo } from '../layout/PromoCard.jsx'
 import Eyebrow from '../ui/Eyebrow.jsx'
-import hero1 from '../../assets/images/home/hero-1.jpg'
-import hero2 from '../../assets/images/home/hero-2.jpg'
-import hero3 from '../../assets/images/home/hero-3.jpg'
-
-const slides = [hero1, hero2, hero3]
-const SLIDE_MS = 6000
+import { heroSlides as slides, SLIDE_SECONDS } from '../../data/heroSlides.js'
 
 export default function Hero() {
-  const { t, to } = useLanguage()
+  const { t, to, lang } = useLanguage()
   const [index, setIndex] = useState(0)
   const [cycle, setCycle] = useState(0)
+  const reduceMotion = useReducedMotion()
 
+  // Plays the photos one after another; stays still for visitors who ask their device for less motion.
   useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), SLIDE_MS)
+    if (reduceMotion) return
+    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), SLIDE_SECONDS * 1000)
     return () => clearInterval(id)
-  }, [cycle])
+  }, [cycle, reduceMotion])
+
+  // Load the next photo early so the crossfade never shows a blank frame.
+  useEffect(() => {
+    const next = new Image()
+    next.src = slides[(index + 1) % slides.length].image
+  }, [index])
 
   const goTo = useCallback((i) => {
     setIndex(i)
@@ -29,14 +33,18 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="hero" className="relative flex min-h-[860px] flex-col overflow-hidden md:min-h-svh">
+    <section
+      id="hero"
+      className="relative flex min-h-[860px] flex-col overflow-hidden bg-forest-deep md:min-h-svh"
+    >
       <AnimatePresence initial={false}>
         <motion.img
           key={index}
-          src={slides[index]}
-          alt={t.hero.slideAlts[index]}
+          src={slides[index].image}
+          alt={slides[index][lang]}
           className="absolute inset-0 size-full object-cover"
-          initial={{ opacity: 0, scale: 1.05 }}
+          style={{ objectPosition: slides[index].position }}
+          initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ opacity: { duration: 1.2 }, scale: { duration: 7, ease: 'linear' } }}
