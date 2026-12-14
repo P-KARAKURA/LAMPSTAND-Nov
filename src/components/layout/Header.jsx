@@ -80,8 +80,11 @@ export default function Header() {
       )}
 
       <div className={`transition-colors duration-300 ${solid ? 'bg-forest/95 shadow-lg backdrop-blur' : 'bg-gradient-to-b from-black/40 to-transparent'}`}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 md:px-10">
-          <Logo to={to('/')} onClick={close} />
+        {/* Full width: logo on the far left, Join Us on the far right, menu centred between them */}
+        <div className="flex w-full items-center justify-between gap-6 px-5 py-4 md:px-8 xl:px-12">
+          <div className="flex flex-1 justify-start">
+            <Logo to={to('/')} onClick={close} />
+          </div>
 
           <nav className="hidden lg:block" aria-label="Main">
             <ul className="flex items-center gap-8">
@@ -100,7 +103,7 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-1 items-center justify-end gap-3">
             <LanguageSwitch onPick={close} />
             <Link
               to={to('/contact')}
