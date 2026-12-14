@@ -1,21 +1,40 @@
 import { useState } from 'react'
-import { CircleCheck, LoaderCircle, Mail, Send, TriangleAlert } from 'lucide-react'
+import { CircleCheck, LoaderCircle, Send, TriangleAlert } from 'lucide-react'
+import { pillarByKey } from '../../data/pillars.js'
+import { WEB3FORMS_KEY } from '../../data/forms.js'
+import { socials } from '../../data/socials.js'
 import { useLanguage } from '../../i18n/context.js'
+import { WhatsAppIcon } from '../ui/BrandIcons.jsx'
+import Eyebrow from '../ui/Eyebrow.jsx'
 import Reveal from '../ui/Reveal.jsx'
-import SectionTitle from '../ui/SectionTitle.jsx'
-
-// Web3Forms access key from the current site. It is a public key by design
-// (it only lets the form send to Lampstand's inbox). Override with VITE_WEB3FORMS_KEY.
-const WEB3FORMS_KEY =
-  import.meta.env.VITE_WEB3FORMS_KEY || 'ad47d394-2473-4fcf-a515-ffc286f2abf7'
 
 const field =
-  'w-full rounded-xl border border-[#d6ddd8] bg-white px-5 py-4 text-ink outline-none transition placeholder:text-[#8a918c] focus:border-green focus:ring-4 focus:ring-green/15'
+  'w-full rounded-[14px] border border-[#ddd5c4] bg-white px-[18px] text-[15px] text-ink outline-none transition placeholder:text-[#8b8f87] focus:border-green focus:ring-4 focus:ring-green/15'
 
-export function ContactForm({ className }) {
+// WhatsApp contact row for the dark panel. Email and meeting place are added here once known.
+export function ContactDetails() {
+  const { t } = useLanguage()
+  const c = t.contact
+  if (!socials.whatsapp) return null
+  return (
+    <a href={socials.whatsapp} target="_blank" rel="noreferrer" className="group mt-8 flex items-center gap-4">
+      <span className="grid size-12 place-items-center rounded-[14px] bg-white/10 text-[#25d366] transition group-hover:bg-[#25d366] group-hover:text-white">
+        <WhatsAppIcon className="size-6" />
+      </span>
+      <span>
+        <small className="block text-[13px] text-white/55">{c.whatsappLabel}</small>
+        <span className="font-semibold">+250 788 268 753</span>
+        <span className="ml-2 text-sm text-gold group-hover:underline">{c.whatsappCta}</span>
+      </span>
+    </a>
+  )
+}
+
+export function ContactForm({ className = '' }) {
   const { t, lang } = useLanguage()
   const c = t.contact
   const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [interest, setInterest] = useState(c.interests[0].value)
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -37,6 +56,7 @@ export function ContactForm({ className }) {
       const json = await res.json()
       if (!res.ok || !json.success) throw new Error(json.message || 'Request failed')
       form.reset()
+      setInterest(c.interests[0].value)
       setStatus('success')
     } catch {
       setStatus('error')
@@ -44,65 +64,83 @@ export function ContactForm({ className }) {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className={`grid content-start gap-5 rounded-3xl p-6 shadow-sm md:p-10 ${className || 'bg-paper'}`}
-    >
+    <form onSubmit={handleSubmit} className={`grid content-start gap-5 bg-cream p-7 md:p-14 ${className}`}>
       <div className="grid gap-5 md:grid-cols-2">
-        <input className={field} type="text" name="name" placeholder={c.name} aria-label={c.name} required />
-        <input className={field} type="email" name="email" placeholder={c.email} aria-label={c.email} required />
+        <label className="block">
+          <span className="mb-2 block text-sm font-semibold text-ink">{c.nameLabel}</span>
+          <input className={`${field} h-14`} type="text" name="name" placeholder={c.name} autoComplete="name" required />
+        </label>
+        <label className="block">
+          <span className="mb-2 block text-sm font-semibold text-ink">{c.emailLabel}</span>
+          <input className={`${field} h-14`} type="email" name="email" placeholder={c.email} autoComplete="email" required />
+        </label>
       </div>
 
-      <select className={field} name="interest_area" defaultValue="" aria-label={c.interest} required>
-        <option value="" disabled>
-          {c.interest}
-        </option>
-        {c.interests.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold text-ink">{c.interest}</legend>
+        <div className="flex flex-wrap gap-2.5">
+          {c.interests.map((option) => {
+            const on = interest === option.value
+            const dot = option.pillar ? pillarByKey[option.pillar].bg : 'bg-gold'
+            return (
+              <label
+                key={option.value}
+                className={`flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-green/25 ${
+                  on ? 'border-forest bg-forest text-white' : 'border-[#d6ccb8] bg-white text-ink hover:border-forest'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="interest_area"
+                  value={option.value}
+                  checked={on}
+                  onChange={() => setInterest(option.value)}
+                  className="sr-only"
+                />
+                <span className={`size-2.5 rounded-full ${dot}`} aria-hidden="true" />
+                {option.label}
+              </label>
+            )
+          })}
+        </div>
+      </fieldset>
 
-      <textarea
-        className={`${field} resize-y`}
-        name="message"
-        rows={5}
-        placeholder={c.message}
-        aria-label={c.message}
-        required
-      />
+      <label className="block">
+        <span className="mb-2 block text-sm font-semibold text-ink">{c.messageLabel}</span>
+        <textarea className={`${field} min-h-[150px] resize-y py-4`} name="message" rows={5} placeholder={c.message} required />
+      </label>
 
       {/* Honeypot: real visitors never see or fill this */}
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
 
-      <button
-        type="submit"
-        disabled={status === 'sending'}
-        className="inline-flex items-center justify-center gap-2 justify-self-start rounded-full bg-green px-8 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#164d1a] disabled:cursor-wait disabled:opacity-70"
-      >
-        {status === 'sending' ? (
-          <>
-            <LoaderCircle className="size-5 animate-spin" /> {c.sending}
-          </>
-        ) : (
-          <>
-            <Send className="size-5" /> {c.submit}
-          </>
-        )}
-      </button>
-
-      <div aria-live="polite">
-        {status === 'success' && (
-          <p className="flex items-center gap-2 font-medium text-green">
-            <CircleCheck className="size-5" /> {c.success}
-          </p>
-        )}
-        {status === 'error' && (
-          <p className="flex items-center gap-2 font-medium text-red-700">
-            <TriangleAlert className="size-5" /> {c.error}
-          </p>
-        )}
+      <div className="flex flex-wrap items-center gap-5">
+        <button
+          type="submit"
+          disabled={status === 'sending'}
+          className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-green px-7 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#164d1a] disabled:cursor-wait disabled:opacity-70"
+        >
+          {status === 'sending' ? (
+            <>
+              <LoaderCircle className="size-5 animate-spin" /> {c.sending}
+            </>
+          ) : (
+            <>
+              {c.submit} <Send className="size-[18px]" />
+            </>
+          )}
+        </button>
+        <div aria-live="polite">
+          {status === 'success' && (
+            <p className="flex items-center gap-2 font-medium text-green">
+              <CircleCheck className="size-5" /> {c.success}
+            </p>
+          )}
+          {status === 'error' && (
+            <p className="flex items-center gap-2 font-medium text-red-700">
+              <TriangleAlert className="size-5" /> {c.error}
+            </p>
+          )}
+        </div>
       </div>
     </form>
   )
@@ -114,11 +152,13 @@ export default function Contact() {
 
   return (
     <section id="contact" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-      <Reveal>
-        <SectionTitle icon={Mail} label={c.label} title={c.title} text={c.text} />
-      </Reveal>
-
-      <Reveal className="mx-auto max-w-3xl">
+      <Reveal className="mx-auto grid max-w-7xl overflow-hidden rounded-[28px] lg:grid-cols-[480px_1fr]">
+        <div className="bg-forest p-8 text-white md:px-12 md:py-14">
+          <Eyebrow className="text-gold">{c.label}</Eyebrow>
+          <h2 className="mt-5 text-4xl font-semibold leading-[1.12] md:text-[44px]">{c.title}</h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-white/75">{c.text}</p>
+          <ContactDetails />
+        </div>
         <ContactForm />
       </Reveal>
     </section>

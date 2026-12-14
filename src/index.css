@@ -5,12 +5,28 @@
   --color-green: #1b5e20;
   --color-gold: #d4af37;
   --color-ink: #111111;
-  --color-paper: #f7f7f5;
+  --color-paper: #f6f1e7; /* same as cream: warm page background */
   --color-sage: #dee4d9;
   --color-forest: #102218;
   --color-forest-deep: #0d1b12;
   --color-olive: #3d5f0b;
-  --color-muted: #555555;
+  --color-muted: #3d4540;
+  --color-cream: #f6f1e7;
+  --color-sand: #ece3d0;
+  --color-forest-2: #18321f;
+  --color-body: #3d4540;
+
+  /* One accent colour per pillar (base, and a lighter tint for text on dark photos) */
+  --color-hablo: #e0a82e;
+  --color-hablo-light: #f2c869;
+  --color-somewhere: #2f6f8f;
+  --color-somewhere-light: #8cc6e0;
+  --color-arts: #c4572e;
+  --color-arts-light: #f09a76;
+  --color-tea: #2e7d4f;
+  --color-tea-light: #86d3a6;
+  --color-santa: #7f1d1d;
+  --color-santa-light: #ffd27a;
 
   --font-sans: 'Archivo', Arial, Helvetica, sans-serif;
   --font-serif: 'Fraunces', Georgia, serif;

@@ -1,19 +1,21 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
+import { pillars } from '../../data/pillars.js'
 import { useLanguage } from '../../i18n/context.js'
-import Button from '../ui/Button.jsx'
-import hero1 from '../../assets/images/hero-1.jpg'
-import hero2 from '../../assets/images/hero-2.jpg'
-import hero3 from '../../assets/images/hero-3.jpg'
-import hero4 from '../../assets/images/hero-4.jpg'
+import Eyebrow from '../ui/Eyebrow.jsx'
+import hero1 from '../../assets/images/home/hero-1.jpg'
+import hero2 from '../../assets/images/home/hero-2.jpg'
+import hero3 from '../../assets/images/home/hero-3.jpg'
 
-const slides = [hero1, hero2, hero3, hero4]
-const SLIDE_MS = 5000
+const slides = [hero1, hero2, hero3]
+const SLIDE_MS = 6000
 
 export default function Hero() {
-  const { t } = useLanguage()
+  const { t, to } = useLanguage()
   const [index, setIndex] = useState(0)
-  const [cycle, setCycle] = useState(0) // bumps to restart the timer after a manual pick
+  const [cycle, setCycle] = useState(0)
 
   useEffect(() => {
     const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), SLIDE_MS)
@@ -26,56 +28,64 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="hero" className="relative flex min-h-svh items-center overflow-hidden">
+    <section id="hero" className="relative flex min-h-[860px] flex-col overflow-hidden md:min-h-svh">
       <AnimatePresence initial={false}>
         <motion.img
           key={index}
           src={slides[index]}
           alt={t.hero.slideAlts[index]}
           className="absolute inset-0 size-full object-cover"
-          initial={{ opacity: 0, scale: 1.06 }}
+          initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ opacity: { duration: 1.2 }, scale: { duration: 6, ease: 'linear' } }}
+          transition={{ opacity: { duration: 1.2 }, scale: { duration: 7, ease: 'linear' } }}
         />
       </AnimatePresence>
-      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0a160e]/90 via-[#0a160e]/60 to-[#0a160e]/10" />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-32 md:px-10">
-        <motion.div
-          className="max-w-3xl"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h1 className="text-4xl font-bold leading-[1.1] text-white sm:text-5xl md:text-7xl">
-            {t.hero.titleLead} <span className="block text-gold">{t.hero.titleAccent}</span>
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-12 pt-44 md:px-10">
+        <motion.div className="max-w-3xl" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+          <Eyebrow className="text-gold">{t.hero.eyebrow}</Eyebrow>
+          <h1 className="mt-6 text-5xl font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl md:text-[84px]">
+            {t.hero.titleLead} <em className="font-normal text-gold">{t.hero.titleAccent}</em>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
-            {t.hero.text}
-          </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Button to="#programs">{t.hero.primaryCta}</Button>
-            <Button to="#contact" variant="secondary">
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">{t.hero.text}</p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link to={to('/#programs')} className="inline-flex h-14 items-center gap-2.5 rounded-full bg-gold px-7 font-semibold text-ink transition hover:-translate-y-0.5">
+              {t.hero.primaryCta} <ArrowRight className="size-[18px]" />
+            </Link>
+            <Link to={to('/contact')} className="inline-flex h-14 items-center rounded-full border-[1.5px] border-white/70 px-7 font-semibold text-white transition hover:bg-white hover:text-ink">
               {t.hero.secondaryCta}
-            </Button>
+            </Link>
+          </div>
+          <div className="mt-10 flex gap-2.5">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`${t.hero.slideLabel} ${i + 1}`}
+                aria-current={i === index}
+                onClick={() => goTo(i)}
+                className={`h-2 rounded-full transition-all duration-300 ${i === index ? 'w-8 bg-gold' : 'w-2 bg-white/55 hover:bg-white'}`}
+              />
+            ))}
           </div>
         </motion.div>
+      </div>
 
-        <div className="mt-14 flex gap-3">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`${t.hero.slideLabel} ${i + 1}`}
-              aria-current={i === index}
-              onClick={() => goTo(i)}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                i === index ? 'w-9 bg-gold' : 'w-2.5 bg-white/60 hover:bg-white'
-              }`}
-            />
-          ))}
-        </div>
+      {/* Pillar strip along the bottom of the hero */}
+      <div className="relative z-10 grid grid-cols-2 border-t border-white/20 bg-[#0a160e]/60 backdrop-blur-sm lg:grid-cols-4">
+        {pillars.map(({ key, path, bg }, i) => (
+          <Link
+            key={key}
+            to={to(path)}
+            className={`group px-5 py-5 text-white transition hover:bg-white/5 md:px-8 md:py-6 ${i % 2 === 0 ? 'border-r' : ''} border-white/10 lg:border-r ${i < 2 ? 'border-b lg:border-b-0' : ''}`}
+          >
+            <span className={`mb-3 block h-1 w-7 rounded-sm ${bg}`} aria-hidden="true" />
+            <strong className="font-serif text-lg font-semibold">{t.programs.cards[key].title}</strong>
+            <small className="mt-1 block text-[13px] text-white/65">{t.programs.cards[key].tagline}</small>
+          </Link>
+        ))}
       </div>
     </section>
   )

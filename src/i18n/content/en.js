@@ -1,109 +1,115 @@
-// English site copy, taken from the latest LAMPSTAND-OFFICIAL index.html.
-// fr.js must keep exactly the same shape.
+// English copy for the home page and shared parts (header, footer, contact form).
+// fr.js must keep exactly the same shape. Page copy for About and the pillars is in ../pages/.
 
 const en = {
   meta: {
     title: 'Lampstand | Empowering Communities, Inspiring Change',
   },
 
+  banner: {
+    title: 'Santa Camp · December 19–21',
+    text: 'Three days of fun for kids with Somewhere in Africa.',
+    link: 'Learn more',
+  },
+
   nav: {
     home: 'Home',
     about: 'About',
-    programs: 'Programs',
+    pillars: 'Pillars',
     impact: 'Impact',
     stories: 'Stories',
+    gallery: 'Gallery',
     contact: 'Contact',
     join: 'Join Us',
     openMenu: 'Open navigation',
     closeMenu: 'Close navigation',
-    switchLanguage: 'Lire en français',
+    language: 'Language',
   },
 
   hero: {
-    titleLead: 'Empowering Communities,',
-    titleAccent: 'Inspiring Change',
-    text: 'Lampstand is a community-rooted platform where people develop what is within them, learn with others, express their ideas, listen to different perspectives, and turn their growth into meaningful contribution.',
-    primaryCta: 'Explore Our Work',
-    secondaryCta: 'Partner With Us',
+    eyebrow: 'A community-rooted platform',
+    titleLead: 'Empowering communities,',
+    titleAccent: 'inspiring change.',
+    text: 'Lampstand is where people develop what is within them, learn with others, express their ideas, and turn their growth into meaningful contribution.',
+    primaryCta: 'Explore our work',
+    secondaryCta: 'Partner with us',
     slideLabel: 'Show slide',
     slideAlts: [
-      'Lampstand community gathering',
-      'Children smiling during a Lampstand learning activity',
-      'Lampstand creative work',
-      'Artwork from Lampstand creative arts',
+      'Children from the community holding their books',
+      'A HABLOCLASS learning circle',
+      'Children smiling during a Lampstand activity',
     ],
   },
 
   about: {
     label: 'About Lampstand',
-    title: 'Lighting Ideas. Connecting Stories. Creating Opportunities.',
-    intro:
-      'LAMPSTAND is a community-rooted platform growing from lived experience and a commitment to development. We create spaces where people can turn their knowledge, abilities, ideas and experiences into learning, opportunity, creative expression and meaningful contribution.',
+    title: 'Lighting ideas. Connecting stories. Creating opportunities.',
+    lead: 'Lampstand grows from lived experience and a commitment to development.',
     body: 'We create spaces where people can discover what they already carry, develop it with others, express it, listen to one another, and turn learning and experience into something meaningful for their communities.',
-    imageAlt: 'Lampstand community work',
-    cta: 'Discover Our Story',
-    cards: {
-      habloclass: {
-        title: 'HABLOCLASS',
-        text: 'A community learning practice built around learning, practising, teaching back, and growing together.',
-        link: 'Explore HABLOCLASS',
-      },
-      somewhere: {
-        title: 'Somewhere in Africa',
-        text: 'A storytelling space that listens to people and documents experiences, places, culture, creativity, and community voices, through photography and visual storytelling.',
-        link: 'Explore Stories',
-      },
-      arts: {
-        title: 'Creative Arts',
-        text: 'A space for imagination, identity, talent, experimentation, and personal expression through creative arts and meaningful practices.',
-        link: 'Explore Arts',
-      },
-      teaTable: {
-        title: 'Tea Table',
-        text: 'A place to sit, listen, share different perspectives, and create deeper understanding through respectful conversation.',
-        link: 'Join the Conversation',
-      },
-    },
+    badgeYear: '2023',
+    badgeText: 'HABLOCLASS began, and the community keeps growing.',
+    imageAlt: 'Young people learning together at Lampstand',
+    cta: 'Discover our story',
   },
 
   programs: {
-    label: 'Our Community Ecosystem',
-    title: 'Four Ways of Growing Together',
-    text: 'Lampstand brings learning, listening, creativity, and storytelling together as connected ways for people to develop themselves and contribute to communities.',
+    label: 'Our community ecosystem',
+    title: 'Four ways of growing together',
+    text: 'Learning, listening, creativity and storytelling, connected so people can develop themselves and contribute to their communities.',
+    explore: 'Explore',
     cards: {
       habloclass: {
+        step: 'Learn',
         title: 'HABLOCLASS',
-        tagline: 'Learn. Practise. Teach Back.',
-        text: 'A community learning practice where people develop communication, language, digital, and technical skills and share what they learn with others.',
-        link: 'Learn More',
+        tagline: 'Learn. Practise. Teach back.',
+        text: 'Communication, language, digital and technical skills, shared with others.',
+        link: 'Explore HABLOCLASS',
       },
       somewhere: {
+        step: 'Tell',
         title: 'Somewhere in Africa',
         tagline: 'Listen. Document. Tell.',
-        text: 'Documenting African cultures, everyday resilience, and authentic visual narratives from personal, human-centered perspectives.',
-        link: 'Explore Stories',
+        text: 'African cultures and everyday resilience, through photography and stories.',
+        link: 'Explore Somewhere in Africa',
       },
       arts: {
+        step: 'Create',
         title: 'Creative Arts & Photography',
-        tagline: 'Ideas Into Expression.',
-        text: 'Connecting painting, media, visual arts, and design to help people express their identity and create opportunities.',
-        link: 'Explore Creativity',
+        tagline: 'Ideas into expression.',
+        text: 'Painting, media, visual arts and design to express identity.',
+        link: 'Explore Creative Arts',
       },
       teaTable: {
+        step: 'Connect',
         title: 'Tea Table',
-        tagline: 'A Place for Conversations & Ideas.',
-        text: 'A space for people to sit together, listen, exchange ideas, and turn meaningful conversations into shared understanding.',
-        link: 'Discover Tea Table',
+        tagline: 'Conversations & ideas.',
+        text: 'Sit together, listen, and turn conversation into shared understanding.',
+        link: 'Explore Tea Table',
       },
     },
   },
 
+  happening: {
+    label: 'Happening now',
+    title: 'Come and join us',
+    text: 'HABLOCLASS meets every day of the week, and Somewhere in Africa is preparing a Santa Camp for children.',
+    hoursTitle: 'HABLOCLASS opening hours',
+    hoursSub: 'Learn, practise and teach back, together.',
+    eventTag: 'Somewhere in Africa · December 19–21',
+    eventCta: 'Get the details',
+  },
+
+  quote: {
+    text: 'Sometimes, the first step toward creating an opportunity is simply giving people a place to talk about possibilities.',
+    cite: 'Tea Table · Lampstand',
+  },
+
   impact: {
-    label: 'Our Journey',
-    title: 'What We Learn Together, We Give Back Together.',
-    text: 'Lampstand grows through shared learning and opportunities. What one person discovers, develops, or creates can become something useful for someone else. Through learning, creativity, listening, and storytelling, we turn personal growth into shared possibilities, opening new doors for ourselves and others.',
-    cta: 'Discover Our Stories',
-    // value: number shown with a count-up animation (numbers from the current site). Leave it null to show no number.
+    label: 'Our journey',
+    title: 'What we learn together, we give back together.',
+    text: 'What one person discovers, develops or creates can become useful for someone else. We turn personal growth into shared possibilities.',
+    cta: 'Discover our stories',
+    // value: number shown with a count-up animation (numbers from the current site).
     stats: [
       {
         value: 150,
@@ -124,150 +130,123 @@ const en = {
   },
 
   stories: {
-    label: 'Our Stories',
-    title: 'Stories From People, Places & Experiences',
-    text: 'Through photography, storytelling, and creative documentation, Lampstand shares experiences that deserve to be seen, heard, and remembered.',
-    readMore: 'Read Story',
+    label: 'Our stories',
+    title: 'Stories from people, places & experiences',
+    seeAll: 'See all stories',
+    readMore: 'Read story',
+    // Placeholder stories: replace the text when the real stories are ready.
     items: [
       {
+        category: 'Voices of the community',
+        title: 'Every voice has a story',
+        text: 'Creating spaces for individuals to share their journeys, culture and aspirations in their own authentic voices.',
+        imageAlt: 'A HABLOCLASS learning circle',
+      },
+      {
+        category: 'Stories of resilience',
+        title: 'Creating through challenges',
+        text: 'People who learn, create and adapt from the circumstances around them.',
+        imageAlt: 'A smiling child',
+      },
+      {
         category: 'Somewhere in Africa',
-        title: 'Life Beyond the Headlines',
-        text: 'People, places, culture, and everyday moments that reveal realities often missed by the wider world.',
-        imageAlt: 'African community life',
-      },
-      {
-        category: 'Voices of the Community',
-        title: 'Every Voice Has a Story',
-        text: 'Creating spaces for individuals to share their journeys, culture, and aspirations in their own authentic voices.',
-        imageAlt: 'Community member speaking',
-      },
-      {
-        category: 'Stories of Resilience',
-        title: 'Creating Through Challenges',
-        text: 'Highlighting people who learn, create, adapt, and build possibilities from the circumstances around them.',
-        imageAlt: 'Young people building solutions',
+        title: 'Life beyond the headlines',
+        text: 'Everyday moments that reveal realities often missed by the wider world.',
+        imageAlt: 'A boat on Lake Kivu',
       },
     ],
+  },
+
+  gallery: {
+    label: 'Somewhere in Africa',
+    title: 'Seen through our lens',
+    link: 'Open the gallery',
+    alt: 'Photo from Somewhere in Africa',
   },
 
   getInvolved: {
-    label: 'Get Involved',
-    title: 'Your Ideas. Your Voice. Your Impact.',
-    text: 'Lampstand grows through people who learn, teach, listen, create, tell stories, share knowledge, and contribute to the growth of others. There is a place for you in the ecosystem.',
-    cta: 'Join The Movement',
-    imageAlt: 'Community members collaborating',
+    label: 'Get involved',
+    title: 'Your ideas. Your voice. Your impact.',
+    text: 'Lampstand grows through people who learn, teach, listen, create and share. There is a place for you in the ecosystem.',
     cards: [
       {
-        title: 'Partner With Us',
-        text: 'Collaborate with Lampstand to develop joint programs, share resources, and create sustainable opportunities.',
-        link: 'Become a Partner',
-        href: '#contact',
+        title: 'Partner with us',
+        text: 'Develop joint programs, share resources and create sustainable opportunities together.',
+        link: 'Become a partner',
       },
       {
-        title: 'Tea Table Dialogues',
-        text: 'Sit with us to exchange ideas, explore perspectives, and turn meaningful conversation into action.',
-        link: 'Host or Attend a Table',
-        href: '#tea-table',
+        title: 'Join a Tea Table',
+        text: 'Sit with us to exchange ideas, explore perspectives and turn conversation into action.',
+        link: 'Host or attend',
       },
       {
-        title: 'Share Your Story',
-        text: "Your experience matters. Work with our photography and media initiatives to document your community's narrative.",
-        link: 'Share Your Story',
-        href: '#contact',
+        title: 'Share your story',
+        text: "Work with our photography and media initiatives to document your community's narrative.",
+        link: 'Share your story',
       },
     ],
-  },
-
-  teaTable: {
-    label: 'Tea Table',
-    title: 'Where Conversations Become Possibilities.',
-    paragraphs: [
-      'Tea Table is a space created by Lampstand for meaningful conversations, shared experiences, questions, ideas, and human connection.',
-      'We believe some of the most important ideas begin when people sit together, listen to one another, and create room for different perspectives.',
-    ],
-    cta: 'Join The Conversation',
-    features: [
-      {
-        title: 'Conversations',
-        text: 'Creating spaces where people can speak openly, listen carefully, and learn from different experiences.',
-      },
-      {
-        title: 'Ideas',
-        text: 'Giving ideas room to grow by bringing people together around questions, challenges, and possibilities.',
-      },
-      {
-        title: 'Connection',
-        text: 'Building relationships between people, communities, creatives, educators, organizations, and changemakers.',
-      },
-      {
-        title: 'Action',
-        text: 'Turning meaningful conversations into ideas, collaborations, projects, and opportunities.',
-      },
-    ],
-    quote:
-      '“Sometimes, the first step toward creating an opportunity is simply giving people a place to talk about possibilities.”',
   },
 
   contact: {
-    label: 'Get In Touch',
-    title: "Let's Build Something Together",
-    text: 'Have a question, proposal, or desire to partner with Lampstand? Send us a message.',
-    name: 'Your Full Name',
-    email: 'Your Email Address',
-    interest: 'Select Area of Interest',
+    label: 'Get in touch',
+    title: "Let's build something together",
+    text: 'Have a question, a proposal, or want to partner with Lampstand? Send us a message.',
+    nameLabel: 'Full name',
+    name: 'Your full name',
+    emailLabel: 'Email',
+    email: 'you@example.com',
+    interest: "I'm interested in",
     // value is what arrives in the inbox; keep it the same in every language.
     interests: [
-      { value: 'Organizational Partnership (RLO/NGO/ASBL)', label: 'Organizational Partnership' },
-      { value: 'Habloclass & Digital Skills', label: 'Habloclass & Digital Skills' },
-      { value: 'Tea Table Conversations', label: 'Tea Table Conversations' },
-      { value: 'Somewhere in Africa / Storytelling', label: 'Somewhere in Africa / Storytelling' },
-      { value: 'Creative Arts & Photography', label: 'Creative Arts & Photography' },
+      { value: 'Organizational Partnership (RLO/NGO/ASBL)', label: 'Partnership', pillar: '' },
+      { value: 'Habloclass & Digital Skills', label: 'HABLOCLASS', pillar: 'habloclass' },
+      { value: 'Somewhere in Africa / Storytelling', label: 'Somewhere in Africa', pillar: 'somewhere' },
+      { value: 'Creative Arts & Photography', label: 'Creative Arts', pillar: 'arts' },
+      { value: 'Tea Table Conversations', label: 'Tea Table', pillar: 'teaTable' },
     ],
+    messageLabel: 'Message',
     message: 'Tell us about your project, idea, or message...',
-    submit: 'Send Message',
+    submit: 'Send message',
     sending: 'Sending...',
     success: 'Message sent successfully! We will get back to you soon.',
     error: 'Something went wrong. Please try again in a moment.',
-  },
-
-  footer: {
-    tagline: 'Lighting ideas. Connecting stories. Creating opportunities.',
-    description:
-      'A creative and digital platform connecting education, storytelling, innovation, conversation, and community.',
-    explore: 'Explore',
-    exploreLinks: {
-      about: 'About Us',
-      programs: 'Programs',
-      impact: 'Our Impact',
-      stories: 'Stories',
-    },
-    pillars: 'Our Pillars',
-    involved: 'Get Involved',
-    involvedLinks: {
-      partner: 'Partner With Us',
-      teaTable: 'Tea Table',
-      join: 'Join Us',
-      contact: 'Contact Form',
-    },
-    connect: 'Connect With Us',
-    connectText: 'Building ideas, sharing stories, and creating opportunities together.',
-    getInTouch: 'Get In Touch',
-    social: 'Lampstand on',
-    rights: 'All rights reserved.',
-    motto: 'Lighting ideas. Creating impact.',
+    whatsappLabel: 'WhatsApp',
+    whatsappCta: 'Chat with us',
   },
 
   contactPage: {
     label: 'Get in touch',
     title: "Let's build something together",
     text: 'Have a question, a proposal, or want to partner with Lampstand? Send us a message, or reach us directly on WhatsApp.',
-    whatsappLabel: 'WhatsApp',
-    whatsappCta: 'Chat with us on WhatsApp',
     hoursLabel: 'HABLOCLASS opening hours',
-    hours: ['Monday to Friday: 5 PM – 8 PM', 'Saturday and Sunday: 11 AM – 5 PM'],
     eventLabel: 'Santa Camp',
     eventText: 'December 19–21 · 3 days of fun for kids with Somewhere in Africa.',
     eventLink: 'Learn more',
+  },
+
+  footer: {
+    description: 'A community-rooted platform connecting learning, storytelling, creativity and conversation.',
+    explore: 'Explore',
+    exploreLinks: {
+      about: 'About us',
+      pillars: 'Our pillars',
+      impact: 'Impact',
+      stories: 'Stories',
+      gallery: 'Gallery',
+      contact: 'Contact',
+    },
+    pillars: 'Pillars',
+    newsletter: {
+      title: 'Stay in the loop',
+      text: 'News from Lampstand, now and then.',
+      placeholder: 'Your email',
+      button: 'Subscribe',
+      success: 'Thank you! You are on the list.',
+      error: 'That did not work. Please try again.',
+    },
+    social: 'Lampstand on',
+    rights: 'All rights reserved.',
+    motto: 'Lighting ideas. Creating impact.',
   },
 
   notFound: {

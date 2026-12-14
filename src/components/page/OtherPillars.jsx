@@ -13,17 +13,20 @@ export default function OtherPillars({ current }) {
       <div className="mx-auto max-w-7xl">
         <h2 className="text-2xl font-semibold text-ink md:text-3xl">{pillarsContent[lang].common.otherPillars}</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {others.map(({ key, path, icon: Icon }) => (
+          {others.map(({ key, path, icon: Icon, bg, onAccent, active }) => (
             <Link
               key={key}
               to={to(path)}
               className="group flex items-center gap-4 rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-green text-gold">
+              <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${bg} ${onAccent}`}>
                 <Icon className="size-6" aria-hidden="true" />
               </span>
               <span className="flex-1">
-                <span className="block font-serif text-xl font-semibold text-ink">{t.programs.cards[key].title}</span>
+                <span className="flex flex-wrap items-center gap-2 font-serif text-xl font-semibold text-ink">
+                  {t.programs.cards[key].title}
+                  {active && <span className="size-2 rounded-full bg-[#2fb35a]" title={pillarsContent[lang].common.active} aria-label={pillarsContent[lang].common.active} />}
+                </span>
                 <span className="block text-sm text-muted">{t.programs.cards[key].tagline}</span>
               </span>
               <ArrowRight className="size-5 text-green transition group-hover:translate-x-1" />

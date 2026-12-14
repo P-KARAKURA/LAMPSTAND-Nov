@@ -1,39 +1,47 @@
 import { Link } from 'react-router'
-import { ArrowRight, Boxes } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { pillars } from '../../data/pillars.js'
 import { useLanguage } from '../../i18n/context.js'
+import pillarsContent from '../../i18n/pages/pillars.js'
+import ActiveBadge from '../ui/ActiveBadge.jsx'
 import Reveal from '../ui/Reveal.jsx'
-import SectionTitle from '../ui/SectionTitle.jsx'
+import SectionHead from '../ui/SectionHead.jsx'
 
 export default function Programs() {
-  const { t, to } = useLanguage()
+  const { t, to, lang } = useLanguage()
   const p = t.programs
+  const activeLabel = pillarsContent[lang].common.active
 
   return (
-    <section id="programs" className="bg-paper px-5 py-24 md:px-[8%] md:py-32">
-      <Reveal>
-        <SectionTitle icon={Boxes} label={p.label} title={p.title} text={p.text} />
-      </Reveal>
-
-      <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {pillars.map(({ key, path, icon: Icon }, i) => (
-          <Reveal key={key} delay={i * 0.08}>
-            <article className="group flex h-full flex-col rounded-3xl border-t-4 border-transparent bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-gold hover:shadow-2xl">
-              <div className="grid size-16 place-items-center rounded-2xl bg-green text-gold">
-                <Icon className="size-8" aria-hidden="true" />
-              </div>
-              <h3 className="mt-6 text-2xl font-semibold text-ink">{p.cards[key].title}</h3>
-              <p className="mt-3 font-semibold text-green">{p.cards[key].tagline}</p>
-              <p className="mt-2 flex-1 leading-relaxed text-muted">{p.cards[key].text}</p>
-              <Link
-                to={to(path)}
-                className="mt-6 inline-flex items-center gap-2 font-semibold text-green group-hover:gap-3"
-              >
-                {p.cards[key].link} <ArrowRight className="size-4" />
+    <section id="programs" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
+      <div className="mx-auto max-w-7xl">
+        <SectionHead label={p.label} title={p.title} aside={p.text} />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {pillars.map(({ key, path, image, active, bg, textLight, onAccent }, i) => (
+            <Reveal key={key} delay={i * 0.08}>
+              <Link to={to(path)} className="group relative block h-[520px] overflow-hidden rounded-[28px] lg:h-[560px]">
+                <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-[#08100a]/95" />
+                <span className={`absolute left-6 top-6 inline-flex h-8 items-center rounded-full px-3.5 text-[13px] font-bold uppercase tracking-wider ${bg} ${onAccent}`}>
+                  0{i + 1} · {p.cards[key].step}
+                </span>
+                {active && (
+                  <span className="absolute right-6 top-6">
+                    <ActiveBadge label={activeLabel} />
+                  </span>
+                )}
+                <div className="absolute inset-x-7 bottom-7 text-white">
+                  <h3 className="text-[28px] font-semibold leading-tight">{p.cards[key].title}</h3>
+                  <p className={`mt-2 text-sm font-semibold ${textLight}`}>{p.cards[key].tagline}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/80">{p.cards[key].text}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold">
+                    {p.explore} <ArrowRight className="size-[18px] transition group-hover:translate-x-1" />
+                  </span>
+                </div>
               </Link>
-            </article>
-          </Reveal>
-        ))}
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

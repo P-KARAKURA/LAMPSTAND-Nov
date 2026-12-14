@@ -19,7 +19,7 @@ export default function TeaTablePage() {
 
   return (
     <>
-      <PageHero image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} />
+      <PageHero pillar="teaTable" image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} />
       <IdeaSection label={all.common.theIdea} {...c.idea} image={tableImage} />
       <Principles items={c.principles} />
       <section className="relative overflow-hidden px-5 py-32 text-center text-white md:px-[8%]">

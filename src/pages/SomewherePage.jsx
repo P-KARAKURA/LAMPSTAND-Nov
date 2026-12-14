@@ -31,12 +31,12 @@ export default function SomewherePage() {
 
   return (
     <>
-      <PageHero image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} badge={all.common.active} />
+      <PageHero pillar="somewhere" image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} badge={all.common.active} />
 
       <section id="santa-camp" className="bg-white px-5 py-20 md:px-[8%]">
-        <Reveal className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-[#7f1d1d] text-white lg:grid-cols-[1.2fr_1fr]">
+        <Reveal className="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-santa text-white lg:grid-cols-[1.2fr_1fr]">
           <div className="p-8 md:p-12">
-            <SectionLabel icon={PartyPopper} className="text-[#ffd27a]">{c.event.label}</SectionLabel>
+            <SectionLabel icon={PartyPopper} className="text-santa-light">{c.event.label}</SectionLabel>
             <h2 className="mt-4 font-serif text-5xl font-semibold md:text-6xl">{c.event.title}</h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/85">{c.event.text}</p>
             <dl className="mt-8 flex flex-wrap gap-3">
@@ -47,7 +47,7 @@ export default function SomewherePage() {
                 </div>
               ))}
             </dl>
-            <Link to={to('/contact')} className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#ffd27a] px-7 py-3.5 font-semibold text-[#3b0d0d] transition hover:-translate-y-0.5">
+            <Link to={to('/contact')} className="mt-8 inline-flex items-center gap-2 rounded-full bg-santa-light px-7 py-3.5 font-semibold text-[#3b0d0d] transition hover:-translate-y-0.5">
               {c.event.cta} <ArrowRight className="size-4" />
             </Link>
           </div>

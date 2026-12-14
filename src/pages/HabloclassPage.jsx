@@ -30,7 +30,7 @@ export default function HabloclassPage() {
 
   return (
     <>
-      <PageHero image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} badge={all.common.active} />
+      <PageHero pillar="habloclass" image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} badge={all.common.active} />
 
       {/* Opening hours first: HABLOCLASS is running now. */}
       <section className="bg-white px-5 py-20 md:px-[8%]">

@@ -1,67 +1,59 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
 import { animate, useInView } from 'motion/react'
-import { BookOpen, Compass, ChartLine, Network } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useLanguage } from '../../i18n/context.js'
-import Button from '../ui/Button.jsx'
+import Eyebrow from '../ui/Eyebrow.jsx'
 import Reveal from '../ui/Reveal.jsx'
-import SectionLabel from '../ui/SectionLabel.jsx'
-
-const icons = [BookOpen, Network, Compass]
 
 function Counter({ value }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true })
-  const start = 0
-  const [display, setDisplay] = useState(start)
+  const [display, setDisplay] = useState(0)
 
   useEffect(() => {
     if (!inView) return
-    const controls = animate(start, value, {
-      duration: 1.6,
-      ease: 'easeOut',
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    })
+    const controls = animate(0, value, { duration: 1.6, ease: 'easeOut', onUpdate: (v) => setDisplay(Math.round(v)) })
     return () => controls.stop()
-  }, [inView, start, value])
+  }, [inView, value])
 
   return (
-    <div ref={ref} className="font-serif text-5xl font-bold text-gold">
+    <strong ref={ref} className="block font-serif text-5xl font-semibold leading-none text-gold md:text-[60px]">
       {display}
-    </div>
+    </strong>
   )
 }
 
 export default function Impact() {
-  const { t } = useLanguage()
+  const { t, to } = useLanguage()
   const im = t.impact
 
   return (
-    <section id="impact" className="bg-ink px-5 py-24 text-white md:px-[8%] md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_1.4fr]">
+    <section id="impact" className="bg-forest px-5 py-24 text-white md:px-[8%] md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         <Reveal>
-          <SectionLabel icon={ChartLine}>{im.label}</SectionLabel>
-          <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">{im.title}</h2>
-          <p className="mt-6 text-lg leading-relaxed text-white/75">{im.text}</p>
-          <Button to="#stories" className="mt-8">
-            {im.cta}
-          </Button>
+          <Eyebrow className="text-gold">{im.label}</Eyebrow>
+          <h2 className="mt-5 text-4xl font-semibold leading-[1.12] md:text-5xl">{im.title}</h2>
+          <p className="mt-6 text-[17px] leading-relaxed text-white/75">{im.text}</p>
+          <Link to={to('/#stories')} className="mt-9 inline-flex h-14 items-center gap-2.5 rounded-full bg-gold px-7 font-semibold text-ink transition hover:-translate-y-0.5">
+            {im.cta} <ArrowRight className="size-[18px]" />
+          </Link>
         </Reveal>
 
-        <div className="grid gap-5 sm:grid-cols-3">
-          {im.stats.map((stat, i) => {
-            const Icon = icons[i % icons.length]
-            return (
-              <Reveal key={stat.title} delay={i * 0.1}>
-                <div className="h-full rounded-2xl bg-[#1b1b1b] p-7 ring-1 ring-white/5 transition hover:-translate-y-1 hover:ring-gold/40">
-                  <Icon className="size-8 text-gold" aria-hidden="true" />
-                  {stat.value != null && <Counter value={stat.value} />}
-                  <h3 className="mt-3 text-xl font-semibold">{stat.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">{stat.text}</p>
-                </div>
-              </Reveal>
-            )
-          })}
-        </div>
+        <Reveal delay={0.1} className="grid gap-px overflow-hidden rounded-3xl bg-white/12 sm:grid-cols-2">
+          {im.stats.map((stat) => (
+            <div key={stat.title} className="bg-forest-2 p-8 md:p-9">
+              <Counter value={stat.value} />
+              <span className="mt-3.5 block text-[17px] font-semibold">{stat.title}</span>
+              <small className="mt-1.5 block text-sm leading-normal text-white/60">{stat.text}</small>
+            </div>
+          ))}
+          <div className="flex flex-col justify-center bg-forest-2 p-8 md:p-9">
+            <strong className="block font-serif text-5xl font-semibold leading-none text-gold md:text-[60px]">{t.about.badgeYear}</strong>
+            <span className="mt-3.5 block text-[17px] font-semibold">HABLOCLASS</span>
+            <small className="mt-1.5 block text-sm leading-normal text-white/60">{t.about.badgeText}</small>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

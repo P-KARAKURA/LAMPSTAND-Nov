@@ -23,7 +23,7 @@ export default function ArtsPage() {
 
   return (
     <>
-      <PageHero image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} />
+      <PageHero pillar="arts" image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} />
       <IdeaSection label={all.common.theIdea} {...c.idea} image={spirit} />
       <Principles items={c.principles} />
       <section id="gallery" className="bg-white px-5 py-24 md:px-[8%] md:py-28">
