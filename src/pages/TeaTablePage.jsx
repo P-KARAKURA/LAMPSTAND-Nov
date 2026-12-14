@@ -23,7 +23,7 @@ export default function TeaTablePage() {
       <Principles pillar="teaTable" items={c.principles} />
 
       {/* The home page quote belongs to Tea Table, so it is repeated here. */}
-      <section className="bg-white px-5 py-24 md:px-[8%] md:py-28">
+      <section className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
         <Reveal as="figure" className="mx-auto max-w-4xl text-center">
           <span className="block font-serif text-8xl leading-[0.6] text-tea" aria-hidden="true">“</span>
           <blockquote className="mt-5 font-serif text-3xl italic leading-snug text-ink md:text-[40px] md:leading-[1.3]">{t.quote.text}</blockquote>

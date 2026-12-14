@@ -15,8 +15,8 @@ export default function GetInvolved() {
   const g = t.getInvolved
 
   return (
-    <section id="get-involved" className="bg-sand px-5 py-24 md:px-[8%] md:py-32">
-      <div className="mx-auto max-w-7xl">
+    <section id="get-involved" className="bg-sand px-5 py-16 md:px-8 xl:px-12 md:py-20">
+      <div className="mx-auto max-w-[1680px]">
         <SectionHead label={g.label} title={g.title} aside={g.text} />
         <div className="grid gap-6 md:grid-cols-3">
           {g.cards.map((card, i) => {

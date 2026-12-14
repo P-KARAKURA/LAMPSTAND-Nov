@@ -10,8 +10,8 @@ export default function OtherPillars({ current }) {
   const { t, lang } = useLanguage()
   const others = pillars.map((p, i) => ({ p, i })).filter(({ p }) => p.key !== current)
   return (
-    <section className="bg-white px-5 py-24 md:px-[8%] md:py-28">
-      <div className="mx-auto max-w-7xl">
+    <section className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+      <div className="mx-auto max-w-[1680px]">
         <SectionHead label={t.programs.label} title={pillarsContent[lang].common.otherPillars} />
         <div className="grid gap-6 md:grid-cols-3">
           {others.map(({ p, i }, n) => (

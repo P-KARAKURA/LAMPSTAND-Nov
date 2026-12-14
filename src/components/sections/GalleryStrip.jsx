@@ -29,8 +29,8 @@ export default function GalleryStrip() {
   const g = t.gallery
 
   return (
-    <section id="gallery" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-      <div className="mx-auto max-w-7xl">
+    <section id="gallery" className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+      <div className="mx-auto max-w-[1680px]">
         <SectionHead
           label={g.label}
           labelClass="text-somewhere"

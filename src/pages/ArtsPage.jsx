@@ -26,8 +26,8 @@ export default function ArtsPage() {
       <PageHero pillar="arts" image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} />
       <IdeaSection pillar="arts" label={all.common.theIdea} {...c.idea} image={spirit} />
       <Principles pillar="arts" items={c.principles} />
-      <section id="gallery" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="gallery" className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto max-w-[1680px]">
           <SectionHead label={c.gallery.label} labelClass="text-arts" title={c.gallery.title} aside={c.gallery.text} />
           <Gallery items={items} pillar="arts" />
         </div>

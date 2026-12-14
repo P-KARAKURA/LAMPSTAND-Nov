@@ -44,8 +44,8 @@ export default function SomewherePage() {
       />
 
       {showEvent && (
-        <section id="santa-camp" className="bg-white px-5 py-24 md:px-[8%] md:py-28">
-          <Reveal className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[28px] bg-santa text-white lg:grid-cols-[1.15fr_1fr]">
+        <section id="santa-camp" className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+          <Reveal className="relative mx-auto grid max-w-[1680px] overflow-hidden rounded-[28px] bg-santa text-white lg:grid-cols-[1.15fr_1fr]">
             <span className="absolute -left-10 -top-10 size-56 rounded-full bg-white/[0.07]" aria-hidden="true" />
             <span className="absolute -bottom-16 left-1/3 size-40 rounded-full bg-white/5" aria-hidden="true" />
             <div className="relative p-8 md:px-12 md:py-14">
@@ -74,8 +74,8 @@ export default function SomewherePage() {
       <IdeaSection pillar="somewhere" label={all.common.theIdea} {...c.idea} image={lakeside} />
       <Principles pillar="somewhere" items={c.principles} />
 
-      <section id="gallery" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="gallery" className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto max-w-[1680px]">
           <SectionHead label={c.gallery.label} labelClass="text-somewhere" title={c.gallery.title} aside={c.gallery.text} />
           <Gallery items={items} pillar="somewhere" />
         </div>

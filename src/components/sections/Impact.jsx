@@ -29,8 +29,8 @@ export default function Impact() {
   const im = t.impact
 
   return (
-    <section id="impact" className="bg-forest px-5 py-24 text-white md:px-[8%] md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+    <section id="impact" className="bg-forest px-5 py-16 text-white md:px-8 xl:px-12 md:py-20">
+      <div className="mx-auto grid max-w-[1680px] gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         <Reveal>
           <Eyebrow className="text-gold">{im.label}</Eyebrow>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.12] md:text-5xl">{im.title}</h2>

@@ -15,8 +15,8 @@ export default function HappeningNow() {
   const showEvent = isUpcoming(santaCamp)
 
   return (
-    <section id="happening" className="bg-white px-5 pb-24 md:px-[8%] md:pb-32">
-      <div className="mx-auto max-w-7xl">
+    <section id="happening" className="bg-white px-5 pb-24 md:px-8 xl:px-12 md:pb-32">
+      <div className="mx-auto max-w-[1680px]">
         <SectionHead label={h.label} title={h.title} aside={h.text} />
         <div className={`grid gap-6 ${showEvent ? 'lg:grid-cols-[1fr_1.05fr]' : ''}`}>
           <Reveal>

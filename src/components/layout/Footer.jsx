@@ -80,8 +80,8 @@ export default function Footer() {
   const f = t.footer
 
   return (
-    <footer className="bg-[#0b1710] px-5 pb-8 pt-20 text-white md:px-[8%]">
-      <div className="mx-auto grid max-w-7xl gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.1fr_1.4fr]">
+    <footer className="bg-[#0b1710] px-5 pb-8 pt-20 text-white md:px-8 xl:px-12">
+      <div className="mx-auto grid max-w-[1680px] gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.1fr_1.4fr]">
         <div>
           <Logo to={to('/')} />
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/65">{f.description}</p>
@@ -130,7 +130,7 @@ export default function Footer() {
         <Newsletter />
       </div>
 
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 pt-7 text-sm text-white/50 md:flex-row">
+      <div className="mx-auto flex max-w-[1680px] flex-col items-center justify-between gap-3 pt-7 text-sm text-white/50 md:flex-row">
         <p>
           &copy; {YEAR} Lampstand. {f.rights}
         </p>

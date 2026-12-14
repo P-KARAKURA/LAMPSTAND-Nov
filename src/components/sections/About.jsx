@@ -11,8 +11,8 @@ export default function About() {
   const a = t.about
 
   return (
-    <section id="about" className="bg-cream px-5 py-24 md:px-[8%] md:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2 lg:gap-24">
+    <section id="about" className="bg-cream px-5 py-16 md:px-8 xl:px-12 md:py-20">
+      <div className="mx-auto grid max-w-[1680px] items-center gap-16 lg:grid-cols-2 lg:gap-24">
         <Reveal>
           <Eyebrow>{a.label}</Eyebrow>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.1] text-ink md:text-[52px]">{a.title}</h2>

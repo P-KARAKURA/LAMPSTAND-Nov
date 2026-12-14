@@ -5,8 +5,8 @@ import Reveal from '../ui/Reveal.jsx'
 export default function Principles({ items, pillar }) {
   const accent = pillar ? pillarByKey[pillar].textLight : 'text-gold'
   return (
-    <section className="bg-forest px-5 py-20 text-white md:px-[8%] md:py-24">
-      <Reveal className="mx-auto grid max-w-7xl gap-px overflow-hidden rounded-3xl bg-white/12 md:grid-cols-3">
+    <section className="bg-forest px-5 py-20 text-white md:px-8 xl:px-12 md:py-20">
+      <Reveal className="mx-auto grid max-w-[1680px] gap-px overflow-hidden rounded-3xl bg-white/12 md:grid-cols-3">
         {items.map((item, i) => (
           <div key={item.title} className="bg-forest-2 p-8 md:p-10">
             <span className={`block font-serif text-5xl font-semibold leading-none md:text-[60px] ${accent}`}>0{i + 1}</span>

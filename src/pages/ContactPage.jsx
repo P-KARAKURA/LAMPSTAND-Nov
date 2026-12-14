@@ -13,8 +13,8 @@ export default function ContactPage() {
   const { hours } = pillarsContent[lang].habloclass
 
   return (
-    <section className="bg-cream px-5 pb-24 pt-40 md:px-[8%] md:pt-48">
-      <Reveal className="mx-auto grid max-w-7xl overflow-hidden rounded-[28px] shadow-sm lg:grid-cols-[480px_1fr]">
+    <section className="bg-cream px-5 pb-24 pt-40 md:px-8 xl:px-12 md:pt-48">
+      <Reveal className="mx-auto grid max-w-[1680px] overflow-hidden rounded-[28px] shadow-sm lg:grid-cols-[480px_1fr]">
         <div className="bg-forest p-8 text-white md:px-12 md:py-14">
           <Eyebrow className="text-gold">{c.label}</Eyebrow>
           <h1 className="mt-5 text-4xl font-semibold leading-[1.12] md:text-5xl">{c.title}</h1>

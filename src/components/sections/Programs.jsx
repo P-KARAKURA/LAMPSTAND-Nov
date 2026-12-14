@@ -9,8 +9,8 @@ export default function Programs() {
   const p = t.programs
 
   return (
-    <section id="programs" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-      <div className="mx-auto max-w-7xl">
+    <section id="programs" className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+      <div className="mx-auto max-w-[1680px]">
         <SectionHead label={p.label} title={p.title} aside={p.text} />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((pillar, i) => (

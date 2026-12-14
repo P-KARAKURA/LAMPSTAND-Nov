@@ -7,7 +7,7 @@ import Reveal from '../ui/Reveal.jsx'
 export default function CtaBand({ image, label, title, text, quote, cta, path = '/contact' }) {
   const { to } = useLanguage()
   return (
-    <section className="relative overflow-hidden px-5 py-28 md:px-[8%] md:py-36">
+    <section className="relative overflow-hidden px-5 py-20 md:px-8 xl:px-12 md:py-20">
       <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-[#0a160e]/70" />
       <Reveal className="relative mx-auto max-w-4xl text-center text-white">

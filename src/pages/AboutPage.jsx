@@ -35,8 +35,8 @@ export default function AboutPage() {
       <PageHero image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.text} />
 
       {/* Main message: big statement on the left, the text on the right */}
-      <section className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+      <section className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <Reveal className="lg:sticky lg:top-32 lg:self-start">
             <Eyebrow>{c.message.label}</Eyebrow>
             <h2 className="mt-5 font-serif text-3xl font-semibold leading-[1.2] text-ink md:text-[42px]">{c.message.title}</h2>
@@ -52,8 +52,8 @@ export default function AboutPage() {
       </div>
 
       {/* Mission and vision side by side */}
-      <section className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
+      <section className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto grid max-w-[1680px] gap-6 lg:grid-cols-2">
           {[mission, vision].map((s, i) => (
             <Reveal
               key={s.id}
@@ -70,8 +70,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="objectives" className="bg-forest px-5 py-24 text-white md:px-[8%] md:py-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="objectives" className="bg-forest px-5 py-16 text-white md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto max-w-[1680px]">
           <SectionHead dark label={`${c.objectives.number} · ${c.objectives.label}`} title={c.objectives.title} aside={c.objectives.text} />
           <Reveal className="grid gap-px overflow-hidden rounded-3xl bg-white/12 md:grid-cols-2 lg:grid-cols-3">
             {c.objectives.items.map((item, i) => (
@@ -85,8 +85,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="approach" className="bg-cream px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+      <section id="approach" className="bg-cream px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto grid max-w-[1680px] gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <Reveal className="lg:sticky lg:top-32 lg:self-start">
             <Eyebrow>{`${c.approach.number} · ${c.approach.label}`}</Eyebrow>
             <h2 className="mt-5 text-4xl font-semibold leading-[1.1] text-ink md:text-[48px]">{c.approach.title}</h2>
@@ -104,8 +104,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="values" className="bg-sand px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="values" className="bg-sand px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto max-w-[1680px]">
           <SectionHead label={`${c.values.number} · ${c.values.label}`} title={c.values.title} />
           <Reveal className="flex flex-wrap gap-3">
             {c.values.tags.map((tag, i) => (
@@ -124,8 +124,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="what-we-do" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="what-we-do" className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto max-w-[1680px]">
           <SectionHead label={`${c.whatWeDo.number} · ${c.whatWeDo.label}`} title={c.whatWeDo.title} aside={c.whatWeDo.text} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map((pillar, i) => (

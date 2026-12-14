@@ -6,7 +6,7 @@ export default function QuoteBand() {
   const { t } = useLanguage()
 
   return (
-    <section className="relative overflow-hidden px-5 py-28 md:px-[8%] md:py-32">
+    <section className="relative overflow-hidden px-5 py-20 md:px-8 xl:px-12 md:py-20">
       <img src={ridge} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-[#0a160e]/60" />
       <Reveal as="figure" className="relative mx-auto max-w-4xl text-center text-white">

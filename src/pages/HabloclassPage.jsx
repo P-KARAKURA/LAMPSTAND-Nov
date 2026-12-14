@@ -39,8 +39,8 @@ export default function HabloclassPage() {
       <PageHero pillar="habloclass" image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} badge={all.common.active} facts={heroFacts} />
 
       {/* Opening hours first: HABLOCLASS is running now. */}
-      <section id="hours" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="hours" className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto max-w-[1680px]">
           <SectionHead label={c.hours.label} labelClass="text-hablo" title={c.hours.title} aside={c.hours.text} />
           <div className="grid gap-6 lg:grid-cols-[1fr_1.05fr]">
             <Reveal>
@@ -67,8 +67,8 @@ export default function HabloclassPage() {
       <IdeaSection pillar="habloclass" label={all.common.theIdea} {...c.idea} image={circleImage} />
       <Principles pillar="habloclass" items={c.principles} />
 
-      <section id="programs" className="bg-sand px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="programs" className="bg-sand px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto max-w-[1680px]">
           <SectionHead label={c.programs.label} title={c.programs.title} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {c.programs.items.map((item, i) => {
@@ -87,8 +87,8 @@ export default function HabloclassPage() {
         </div>
       </section>
 
-      <section id="coaching" className="bg-forest px-5 py-24 text-white md:px-[8%] md:py-32">
-        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <section id="coaching" className="bg-forest px-5 py-16 text-white md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto grid max-w-[1680px] gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <Reveal className="lg:sticky lg:top-32 lg:self-start">
             <Eyebrow className="text-gold">{c.coaching.label}</Eyebrow>
             <h2 className="mt-5 text-4xl font-semibold leading-[1.12] md:text-5xl">{c.coaching.title}</h2>
@@ -124,8 +124,8 @@ export default function HabloclassPage() {
         </div>
       </section>
 
-      <section id="testimonials" className="bg-cream px-5 py-24 md:px-[8%] md:py-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="testimonials" className="bg-cream px-5 py-16 md:px-8 xl:px-12 md:py-20">
+        <div className="mx-auto max-w-[1680px]">
           <SectionHead label={c.testimonials.label} title={c.testimonials.title} />
           <div className="grid gap-6 md:grid-cols-3">
             {c.testimonials.items.map((item, i) => (

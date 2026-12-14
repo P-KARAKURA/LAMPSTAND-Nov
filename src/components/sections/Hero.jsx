@@ -44,7 +44,7 @@ export default function Hero() {
       </AnimatePresence>
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a160e]/90 via-[#0a160e]/60 to-[#0a160e]/10" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center justify-between gap-12 px-5 pb-12 pt-44 md:px-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 items-center justify-between gap-12 px-5 pb-12 pt-44 md:px-8 xl:px-12">
         <motion.div className="max-w-3xl" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <Eyebrow className="text-gold">{t.hero.eyebrow}</Eyebrow>
           <h1 className="mt-6 text-5xl font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl md:text-[84px]">

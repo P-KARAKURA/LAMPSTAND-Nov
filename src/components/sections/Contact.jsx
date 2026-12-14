@@ -166,8 +166,8 @@ export default function Contact() {
   const c = t.contact
 
   return (
-    <section id="contact" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
-      <Reveal className="mx-auto grid max-w-7xl overflow-hidden rounded-[28px] lg:grid-cols-[480px_1fr]">
+    <section id="contact" className="bg-white px-5 py-16 md:px-8 xl:px-12 md:py-20">
+      <Reveal className="mx-auto grid max-w-[1680px] overflow-hidden rounded-[28px] lg:grid-cols-[480px_1fr]">
         <div className="bg-forest p-8 text-white md:px-12 md:py-14">
           <Eyebrow className="text-gold">{c.label}</Eyebrow>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.12] md:text-[44px]">{c.title}</h2>

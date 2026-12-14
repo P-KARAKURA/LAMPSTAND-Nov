@@ -7,8 +7,8 @@ import Reveal from '../ui/Reveal.jsx'
 export default function IdeaSection({ label, title, lead, paragraphs, highlight, image, imageAlt = '', pillar }) {
   const accent = pillar ? pillarByKey[pillar] : null
   return (
-    <section className="bg-cream px-5 py-24 md:px-[8%] md:py-32">
-      <div className={`mx-auto grid max-w-7xl gap-14 ${image ? 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-20' : 'max-w-4xl'}`}>
+    <section className="bg-cream px-5 py-16 md:px-8 xl:px-12 md:py-20">
+      <div className={`mx-auto grid max-w-[1680px] gap-14 ${image ? 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-20' : 'max-w-4xl'}`}>
         <Reveal>
           <Eyebrow className={accent ? accent.text : 'text-green'}>{label}</Eyebrow>
           <h2 className="mt-5 text-4xl font-semibold leading-[1.1] text-ink md:text-[52px]">{title}</h2>

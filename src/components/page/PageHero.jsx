@@ -19,7 +19,7 @@ export default function PageHero({ image, label, title, subtitle, badge, pillar,
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a160e]/85 via-[#0a160e]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a160e]/80 via-transparent to-[#0a160e]/40" />
       <motion.div
-        className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-48 md:px-[8%] md:pb-20 xl:px-0"
+        className="relative z-10 mx-auto w-full max-w-[1680px] px-5 pb-16 pt-48 md:px-8 xl:px-12 md:pb-20"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}

@@ -19,8 +19,8 @@ export default function Stories() {
   const [feature, ...side] = s.items
 
   return (
-    <section id="stories" className="bg-cream px-5 py-24 md:px-[8%] md:py-32">
-      <div className="mx-auto max-w-7xl">
+    <section id="stories" className="bg-cream px-5 py-16 md:px-8 xl:px-12 md:py-20">
+      <div className="mx-auto max-w-[1680px]">
         <SectionHead label={s.label} title={s.title} />
         <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
           <Reveal as="article" className="overflow-hidden rounded-[28px] bg-white">
