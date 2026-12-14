@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, PartyPopper, X } from 'lucide-react'
 import { isUpcoming, santaCamp } from '../../data/events.js'
 import { useLanguage } from '../../i18n/context.js'
 import Logo from '../ui/Logo.jsx'
+
+// Pages that open with a dark photo hero. On any other page (contact, 404) the header is solid from the top.
+const photoHeroPaths = ['/', '/about', '/habloclass', '/somewhere-in-africa', '/creative-arts', '/tea-table']
 
 function LanguageSwitch({ onPick }) {
   const { t, lang, otherLang, switchPath } = useLanguage()
@@ -36,6 +39,9 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const showBanner = isUpcoming(santaCamp)
+  const { pathname } = useLocation()
+  const basePath = pathname.replace(/^\/fr(?=\/|$)/, '').replace(/\/+$/, '') || '/'
+  const solid = scrolled || open || !photoHeroPaths.includes(basePath)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -67,7 +73,7 @@ export default function Header() {
         </div>
       )}
 
-      <div className={`transition-colors duration-300 ${scrolled || open ? 'bg-forest/95 shadow-lg backdrop-blur' : 'bg-gradient-to-b from-black/40 to-transparent'}`}>
+      <div className={`transition-colors duration-300 ${solid ? 'bg-forest/95 shadow-lg backdrop-blur' : 'bg-gradient-to-b from-black/40 to-transparent'}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 md:px-10">
           <Logo to={to('/')} onClick={close} />
 

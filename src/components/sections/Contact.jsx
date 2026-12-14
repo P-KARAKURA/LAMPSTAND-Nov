@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { CircleCheck, LoaderCircle, Send, TriangleAlert } from 'lucide-react'
+import { CircleCheck, LoaderCircle, Mail, Send, TriangleAlert } from 'lucide-react'
+import { contact } from '../../data/contact.js'
 import { pillarByKey } from '../../data/pillars.js'
 import { WEB3FORMS_KEY } from '../../data/forms.js'
 import { socials } from '../../data/socials.js'
@@ -11,22 +12,36 @@ import Reveal from '../ui/Reveal.jsx'
 const field =
   'w-full rounded-[14px] border border-[#ddd5c4] bg-white px-[18px] text-[15px] text-ink outline-none transition placeholder:text-[#8b8f87] focus:border-green focus:ring-4 focus:ring-green/15'
 
-// WhatsApp contact row for the dark panel. Email and meeting place are added here once known.
+// Contact rows for the dark panel: WhatsApp and email. Values live in data/contact.js.
 export function ContactDetails() {
   const { t } = useLanguage()
   const c = t.contact
-  if (!socials.whatsapp) return null
   return (
-    <a href={socials.whatsapp} target="_blank" rel="noreferrer" className="group mt-8 flex items-center gap-4">
-      <span className="grid size-12 place-items-center rounded-[14px] bg-white/10 text-[#25d366] transition group-hover:bg-[#25d366] group-hover:text-white">
-        <WhatsAppIcon className="size-6" />
-      </span>
-      <span>
-        <small className="block text-[13px] text-white/55">{c.whatsappLabel}</small>
-        <span className="font-semibold">+250 788 268 753</span>
-        <span className="ml-2 text-sm text-gold group-hover:underline">{c.whatsappCta}</span>
-      </span>
-    </a>
+    <div className="mt-8 space-y-6">
+      {socials.whatsapp && (
+        <a href={socials.whatsapp} target="_blank" rel="noreferrer" className="group flex items-center gap-4">
+          <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-white/10 text-[#25d366] transition group-hover:bg-[#25d366] group-hover:text-white">
+            <WhatsAppIcon className="size-6" />
+          </span>
+          <span>
+            <small className="block text-[13px] text-white/55">{c.whatsappLabel}</small>
+            <span className="font-semibold">{contact.whatsappDisplay}</span>
+            <span className="ml-2 text-sm text-gold group-hover:underline">{c.whatsappCta}</span>
+          </span>
+        </a>
+      )}
+      {contact.email && (
+        <a href={`mailto:${contact.email}`} className="group flex items-center gap-4">
+          <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-white/10 text-gold transition group-hover:bg-gold group-hover:text-ink">
+            <Mail className="size-6" aria-hidden="true" />
+          </span>
+          <span className="min-w-0">
+            <small className="block text-[13px] text-white/55">{c.emailLabel}</small>
+            <span className="break-all font-semibold group-hover:underline">{contact.email}</span>
+          </span>
+        </a>
+      )}
+    </div>
   )
 }
 
