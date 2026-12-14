@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* Design tokens carried over from the original style.css */
+@theme {
+  --color-green: #1b5e20;
+  --color-gold: #d4af37;
+  --color-ink: #111111;
+  --color-paper: #f7f7f5;
+  --color-sage: #dee4d9;
+  --color-forest: #102218;
+  --color-forest-deep: #0d1b12;
+  --color-olive: #3d5f0b;
+  --color-muted: #555555;
+
+  --font-sans: 'Archivo', Arial, Helvetica, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-white font-sans text-[#222] antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+
+  /* Leave room for the fixed header when jumping to a section */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
