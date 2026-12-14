@@ -36,7 +36,7 @@ export default function GalleryStrip() {
           labelClass="text-somewhere"
           title={g.title}
           aside={
-            <Link to={to('/somewhere-in-africa#gallery')} className="inline-flex items-center gap-2 font-semibold text-green hover:underline">
+            <Link to={to('/gallery')} className="inline-flex items-center gap-2 font-semibold text-green hover:underline">
               {g.link} <ArrowRight className="size-[18px]" />
             </Link>
           }

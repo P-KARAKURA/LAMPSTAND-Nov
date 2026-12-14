@@ -11,6 +11,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 const HabloclassPage = lazy(() => import('./pages/HabloclassPage.jsx'))
 const SomewherePage = lazy(() => import('./pages/SomewherePage.jsx'))
 const TeaTablePage = lazy(() => import('./pages/TeaTablePage.jsx'))
+const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'))
 
 // Every page exists twice: English at "/…" and French at "/fr/…".
 // Paths must match src/data/pillars.js and vercel.json.
@@ -23,6 +24,7 @@ function pageRoutes() {
       <Route path="somewhere-in-africa" element={<SomewherePage />} />
       <Route path="creative-arts" element={<ArtsPage />} />
       <Route path="tea-table" element={<TeaTablePage />} />
+      <Route path="gallery" element={<GalleryPage />} />
       <Route path="contact" element={<ContactPage />} />
       <Route path="*" element={<NotFound />} />
     </>

@@ -8,8 +8,8 @@
     { "source": "/creative-arts.html", "destination": "/creative-arts", "permanent": true },
     { "source": "/tea-table.html", "destination": "/tea-table", "permanent": true },
     { "source": "/get-in-touch.html", "destination": "/contact", "permanent": true },
-    { "source": "/Arts%20Galery/index.html", "destination": "/creative-arts#gallery", "permanent": true },
-    { "source": "/Arts%20Galery/index2.html", "destination": "/somewhere-in-africa#gallery", "permanent": true },
+    { "source": "/Arts%20Galery/index.html", "destination": "/gallery", "permanent": true },
+    { "source": "/Arts%20Galery/index2.html", "destination": "/gallery", "permanent": true },
     { "source": "/Arts%20Galery/hablo-class.html", "destination": "/habloclass", "permanent": true },
     { "source": "/Arts%20Galery/get-in-touch.html", "destination": "/contact", "permanent": true }
   ],

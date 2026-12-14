@@ -246,6 +246,19 @@ const fr = {
     motto: 'Éclairer les idées. Créer de l’impact.',
   },
 
+  galleryPage: {
+    label: 'Galerie',
+    title: 'Peinture et photographie de notre communauté.',
+    text: 'Des œuvres des membres de Lampstand : peinture et art, et photographies des personnes et des lieux que nous rencontrons.',
+    all: 'Tout',
+    pieces: 'œuvres',
+    filterLabel: 'Afficher',
+    shareLabel: 'Artistes et photographes',
+    shareTitle: 'Vous aimeriez voir votre travail ici ?',
+    shareText: 'Envoyez-nous vos peintures, vos œuvres ou vos photographies, et racontez-nous leur histoire.',
+    shareCta: 'Partager mon travail',
+  },
+
   notFound: {
     title: 'Page introuvable',
     text: 'Nous n’avons pas trouvé la page que vous cherchiez.',

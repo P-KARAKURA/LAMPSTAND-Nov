@@ -245,3 +245,11 @@ src/
 ### Deployment note
 
 The site is set up for Vercel: `vercel.json` serves `index.html` for every route (for example `/fr/habloclass`) and redirects the old `.html` addresses to the new pages.
+
+## Gallery page (/gallery)
+
+To add a painting or a photo, drop the picture into `src/assets/gallery/paintings/` or
+`src/assets/gallery/photography/`, then run `npm run build` (or `npm run gallery`).
+Big pictures are shrunk automatically and file names are made web-safe.
+Titles, artists, years and descriptions are optional: add them in `src/data/gallery.js`.
+New categories are new folders, listed in `categories` in the same file.

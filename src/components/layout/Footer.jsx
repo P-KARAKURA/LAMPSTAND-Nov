@@ -113,7 +113,7 @@ export default function Footer() {
           <FooterLink to={to('/#programs')}>{f.exploreLinks.pillars}</FooterLink>
           <FooterLink to={to('/#impact')}>{f.exploreLinks.impact}</FooterLink>
           <FooterLink to={to('/#stories')}>{f.exploreLinks.stories}</FooterLink>
-          <FooterLink to={to('/#gallery')}>{f.exploreLinks.gallery}</FooterLink>
+          <FooterLink to={to('/gallery')}>{f.exploreLinks.gallery}</FooterLink>
           <FooterLink to={to('/contact')}>{f.exploreLinks.contact}</FooterLink>
         </div>
 

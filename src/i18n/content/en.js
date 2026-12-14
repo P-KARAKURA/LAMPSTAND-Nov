@@ -249,6 +249,19 @@ const en = {
     motto: 'Lighting ideas. Creating impact.',
   },
 
+  galleryPage: {
+    label: 'Gallery',
+    title: 'Paintings & photography from our community.',
+    text: 'Work by the people of Lampstand: paintings and art, and photographs of the people and places we meet.',
+    all: 'All',
+    pieces: 'pieces',
+    filterLabel: 'Show',
+    shareLabel: 'Artists & photographers',
+    shareTitle: 'Would you like your work shown here?',
+    shareText: 'Send us your paintings, art or photographs, and tell us the story behind them.',
+    shareCta: 'Share your work',
+  },
+
   notFound: {
     title: 'Page not found',
     text: "We couldn't find the page you were looking for.",

@@ -7,7 +7,7 @@ import { useLanguage } from '../../i18n/context.js'
 import Logo from '../ui/Logo.jsx'
 
 // Pages that open with a dark photo hero. On any other page (contact, 404) the header is solid from the top.
-const photoHeroPaths = ['/', '/about', '/habloclass', '/somewhere-in-africa', '/creative-arts', '/tea-table']
+const photoHeroPaths = ['/', '/about', '/habloclass', '/somewhere-in-africa', '/creative-arts', '/tea-table', '/gallery']
 
 function LanguageSwitch({ onPick }) {
   const { t, lang, otherLang, switchPath } = useLanguage()
@@ -56,7 +56,7 @@ export default function Header() {
     { path: '/#programs', label: t.nav.pillars },
     { path: '/#impact', label: t.nav.impact },
     { path: '/#stories', label: t.nav.stories },
-    { path: '/#gallery', label: t.nav.gallery },
+    { path: '/gallery', label: t.nav.gallery },
     { path: '/contact', label: t.nav.contact },
   ]
   const close = () => setOpen(false)
