@@ -1,22 +1,20 @@
+import { pillarByKey } from '../../data/pillars.js'
 import Reveal from '../ui/Reveal.jsx'
 
-// Three short principles (e.g. Express / Connect / Grow), numbered.
-export default function Principles({ items, dark = true }) {
+// Three short principles (e.g. Express / Connect / Grow), as one joined grid like the home impact block.
+export default function Principles({ items, pillar }) {
+  const accent = pillar ? pillarByKey[pillar].textLight : 'text-gold'
   return (
-    <section className={`px-5 py-20 md:px-[8%] ${dark ? 'bg-forest text-white' : 'bg-white'}`}>
-      <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
+    <section className="bg-forest px-5 py-20 text-white md:px-[8%] md:py-24">
+      <Reveal className="mx-auto grid max-w-7xl gap-px overflow-hidden rounded-3xl bg-white/12 md:grid-cols-3">
         {items.map((item, i) => (
-          <Reveal key={item.title} delay={i * 0.1}>
-            <div
-              className={`h-full rounded-3xl p-8 ${dark ? 'bg-white/5 ring-1 ring-white/10' : 'bg-paper'}`}
-            >
-              <span className="font-serif text-5xl font-bold text-gold">0{i + 1}</span>
-              <h3 className="mt-4 text-2xl font-semibold">{item.title}</h3>
-              <p className={`mt-3 leading-relaxed ${dark ? 'text-white/70' : 'text-muted'}`}>{item.text}</p>
-            </div>
-          </Reveal>
+          <div key={item.title} className="bg-forest-2 p-8 md:p-10">
+            <span className={`block font-serif text-5xl font-semibold leading-none md:text-[60px] ${accent}`}>0{i + 1}</span>
+            <h3 className="mt-5 text-2xl font-semibold">{item.title}</h3>
+            <p className="mt-3 leading-relaxed text-white/65">{item.text}</p>
+          </div>
         ))}
-      </div>
+      </Reveal>
     </section>
   )
 }

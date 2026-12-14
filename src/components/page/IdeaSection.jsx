@@ -1,36 +1,38 @@
+import { pillarByKey } from '../../data/pillars.js'
+import Eyebrow from '../ui/Eyebrow.jsx'
 import Reveal from '../ui/Reveal.jsx'
-import SectionLabel from '../ui/SectionLabel.jsx'
 
-// "The idea" block: heading and lead on the left, body text and a highlighted quote on the right.
-export default function IdeaSection({ label, title, lead, paragraphs, highlight, image, imageAlt = '' }) {
+// "The idea" block, laid out like the home About section: text on the left,
+// a photo with the highlight quote as a card on the right.
+export default function IdeaSection({ label, title, lead, paragraphs, highlight, image, imageAlt = '', pillar }) {
+  const accent = pillar ? pillarByKey[pillar] : null
   return (
-    <section className="bg-paper px-5 py-24 md:px-[8%] md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-        <Reveal className="lg:sticky lg:top-28 lg:self-start">
-          <SectionLabel className="text-green">{label}</SectionLabel>
-          <h2 className="mt-4 text-3xl font-semibold leading-tight text-ink md:text-5xl">{title}</h2>
-          {lead && <p className="mt-6 text-xl leading-relaxed text-[#333]">{lead}</p>}
-          {image && (
-            <img
-              src={image}
-              alt={imageAlt}
-              loading="lazy"
-              className="mt-10 aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
-            />
-          )}
-        </Reveal>
+    <section className="bg-cream px-5 py-24 md:px-[8%] md:py-32">
+      <div className={`mx-auto grid max-w-7xl gap-14 ${image ? 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-20' : 'max-w-4xl'}`}>
         <Reveal>
-          <div className="space-y-5 text-lg leading-relaxed text-muted">
+          <Eyebrow className={accent ? accent.text : 'text-green'}>{label}</Eyebrow>
+          <h2 className="mt-5 text-4xl font-semibold leading-[1.1] text-ink md:text-[52px]">{title}</h2>
+          {lead && <p className="mt-7 text-xl leading-relaxed text-ink">{lead}</p>}
+          <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-body">
             {paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
-          {highlight && (
-            <blockquote className="mt-10 border-l-4 border-gold pl-6 font-serif text-2xl italic leading-snug text-ink md:text-3xl">
-              {highlight}
-            </blockquote>
+          {highlight && !image && (
+            <blockquote className="mt-10 border-l-4 border-gold pl-6 font-serif text-2xl italic leading-snug text-ink md:text-3xl">{highlight}</blockquote>
           )}
         </Reveal>
+        {image && (
+          <Reveal className="relative lg:sticky lg:top-32 lg:self-start">
+            <img src={image} alt={imageAlt} loading="lazy" className="aspect-[4/5] w-full rounded-[28px] object-cover" />
+            {highlight && (
+              <blockquote className="relative -mt-24 ml-6 mr-6 rounded-[20px] bg-forest p-7 font-serif text-xl italic leading-snug text-white shadow-xl md:-ml-10 md:mr-10 md:text-2xl">
+                <span className="mb-2 block text-5xl leading-[0.6] text-gold not-italic" aria-hidden="true">“</span>
+                {highlight}
+              </blockquote>
+            )}
+          </Reveal>
+        )}
       </div>
     </section>
   )

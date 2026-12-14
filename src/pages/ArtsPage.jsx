@@ -1,10 +1,10 @@
+import CtaBand from '../components/page/CtaBand.jsx'
 import Gallery from '../components/page/Gallery.jsx'
 import IdeaSection from '../components/page/IdeaSection.jsx'
 import OtherPillars from '../components/page/OtherPillars.jsx'
 import PageHero from '../components/page/PageHero.jsx'
 import Principles from '../components/page/Principles.jsx'
-import Reveal from '../components/ui/Reveal.jsx'
-import SectionTitle from '../components/ui/SectionTitle.jsx'
+import SectionHead from '../components/ui/SectionHead.jsx'
 import pillarsContent from '../i18n/pages/pillars.js'
 import { usePageContent } from '../i18n/usePageContent.js'
 import heroImage from '../assets/images/arts/hero.jpg'
@@ -24,15 +24,15 @@ export default function ArtsPage() {
   return (
     <>
       <PageHero pillar="arts" image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} />
-      <IdeaSection label={all.common.theIdea} {...c.idea} image={spirit} />
-      <Principles items={c.principles} />
-      <section id="gallery" className="bg-white px-5 py-24 md:px-[8%] md:py-28">
-        <Reveal>
-          <SectionTitle label={c.gallery.label} title={c.gallery.title} text={c.gallery.text} />
-        </Reveal>
-        <Gallery items={items} />
-        <p className="mt-14 text-center font-serif text-2xl italic text-green">{c.gallery.closing}</p>
+      <IdeaSection pillar="arts" label={all.common.theIdea} {...c.idea} image={spirit} />
+      <Principles pillar="arts" items={c.principles} />
+      <section id="gallery" className="bg-white px-5 py-24 md:px-[8%] md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead label={c.gallery.label} labelClass="text-arts" title={c.gallery.title} aside={c.gallery.text} />
+          <Gallery items={items} pillar="arts" />
+        </div>
       </section>
+      <CtaBand image={bukavu} label={c.hero.label} title={c.gallery.closing} cta={all.common.contactCta} />
       <OtherPillars current="arts" />
     </>
   )

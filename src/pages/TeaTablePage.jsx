@@ -1,5 +1,4 @@
-import { Link } from 'react-router'
-import { ArrowRight } from 'lucide-react'
+import CtaBand from '../components/page/CtaBand.jsx'
 import IdeaSection from '../components/page/IdeaSection.jsx'
 import OtherPillars from '../components/page/OtherPillars.jsx'
 import PageHero from '../components/page/PageHero.jsx'
@@ -13,26 +12,26 @@ import tableImage from '../assets/images/tea/table.jpg'
 import sharingImage from '../assets/images/tea/sharing.jpg'
 
 export default function TeaTablePage() {
-  const { to } = useLanguage()
+  const { t } = useLanguage()
   const all = usePageContent(pillarsContent)
   const c = all.teaTable
 
   return (
     <>
       <PageHero pillar="teaTable" image={heroImage} label={c.hero.label} title={c.hero.title} subtitle={c.hero.subtitle} />
-      <IdeaSection label={all.common.theIdea} {...c.idea} image={tableImage} />
-      <Principles items={c.principles} />
-      <section className="relative overflow-hidden px-5 py-32 text-center text-white md:px-[8%]">
-        <img src={sharingImage} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-        <div className="absolute inset-0 bg-forest-deep/80" />
-        <Reveal className="relative mx-auto max-w-3xl">
-          <h2 className="text-4xl font-semibold md:text-6xl">{c.closing.title}</h2>
-          <p className="mt-6 font-serif text-2xl italic text-gold">{c.closing.text}</p>
-          <Link to={to('/contact')} className="mt-10 inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 font-semibold text-ink transition hover:-translate-y-0.5">
-            {c.closing.cta} <ArrowRight className="size-5" />
-          </Link>
+      <IdeaSection pillar="teaTable" label={all.common.theIdea} {...c.idea} image={tableImage} />
+      <Principles pillar="teaTable" items={c.principles} />
+
+      {/* The home page quote belongs to Tea Table, so it is repeated here. */}
+      <section className="bg-white px-5 py-24 md:px-[8%] md:py-28">
+        <Reveal as="figure" className="mx-auto max-w-4xl text-center">
+          <span className="block font-serif text-8xl leading-[0.6] text-tea" aria-hidden="true">“</span>
+          <blockquote className="mt-5 font-serif text-3xl italic leading-snug text-ink md:text-[40px] md:leading-[1.3]">{t.quote.text}</blockquote>
+          <figcaption className="mt-7 text-sm uppercase tracking-[0.16em] text-body">{t.quote.cite}</figcaption>
         </Reveal>
       </section>
+
+      <CtaBand image={sharingImage} label={c.hero.label} title={c.closing.title} quote={c.closing.text} cta={c.closing.cta} />
       <OtherPillars current="teaTable" />
     </>
   )
