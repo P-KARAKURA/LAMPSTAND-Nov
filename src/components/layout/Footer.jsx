@@ -108,6 +108,7 @@ export default function Footer() {
 
         <div>
           <h3 className="mb-3 font-serif text-lg font-semibold">{f.explore}</h3>
+          <FooterLink to={to('/')}>{t.nav.home}</FooterLink>
           <FooterLink to={to('/about')}>{f.exploreLinks.about}</FooterLink>
           <FooterLink to={to('/#programs')}>{f.exploreLinks.pillars}</FooterLink>
           <FooterLink to={to('/#impact')}>{f.exploreLinks.impact}</FooterLink>

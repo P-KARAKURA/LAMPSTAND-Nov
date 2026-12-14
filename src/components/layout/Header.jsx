@@ -51,6 +51,7 @@ export default function Header() {
   }, [])
 
   const links = [
+    { path: '/', label: t.nav.home },
     { path: '/about', label: t.nav.about },
     { path: '/#programs', label: t.nav.pillars },
     { path: '/#impact', label: t.nav.impact },
@@ -59,6 +60,11 @@ export default function Header() {
     { path: '/contact', label: t.nav.contact },
   ]
   const close = () => setOpen(false)
+  // Clicking the link of the page you are on (e.g. Home on the home page) goes back to the top.
+  const onLinkClick = (link) => {
+    close()
+    if (link.path === basePath) window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -81,7 +87,12 @@ export default function Header() {
             <ul className="flex items-center gap-8">
               {links.map((link) => (
                 <li key={link.path}>
-                  <Link to={to(link.path)} className="text-[15px] font-medium text-white/90 transition hover:text-gold">
+                  <Link
+                    to={to(link.path)}
+                    onClick={() => onLinkClick(link)}
+                    aria-current={link.path === basePath ? 'page' : undefined}
+                    className={`text-[15px] font-medium transition hover:text-gold ${link.path === basePath ? 'text-gold' : 'text-white/90'}`}
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -121,9 +132,14 @@ export default function Header() {
               className="overflow-hidden border-t border-white/10 lg:hidden"
             >
               <ul className="flex flex-col px-5 py-4">
-                {[{ path: '/', label: t.nav.home }, ...links].map((link) => (
+                {links.map((link) => (
                   <li key={link.path}>
-                    <Link to={to(link.path)} onClick={close} className="block py-3 text-lg font-medium text-white/90 hover:text-gold">
+                    <Link
+                      to={to(link.path)}
+                      onClick={() => onLinkClick(link)}
+                      aria-current={link.path === basePath ? 'page' : undefined}
+                      className={`block py-3 text-lg font-medium hover:text-gold ${link.path === basePath ? 'text-gold' : 'text-white/90'}`}
+                    >
                       {link.label}
                     </Link>
                   </li>
